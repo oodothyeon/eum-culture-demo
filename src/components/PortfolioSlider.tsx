@@ -71,12 +71,12 @@ export default function PortfolioSlider() {
         {/* Header */}
         <div className="pf-reveal border-b border-ink/15 pb-12">
           <p className="font-display text-base uppercase tracking-mega text-primary-700 font-semibold">{portfolio.eyebrow}</p>
-          <h2 className="mt-6 font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl lg:text-7xl">
+          <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-ink sm:text-6xl lg:text-7xl">
             {portfolio.title}
           </h2>
         </div>
 
-        <p className="pf-reveal mt-10 max-w-prose text-lg leading-relaxed text-ink-600 sm:text-xl">
+        <p className="pf-reveal mt-8 max-w-prose text-base leading-relaxed text-ink-600 sm:text-xl">
           {portfolio.subtitle}
         </p>
 
@@ -99,7 +99,7 @@ export default function PortfolioSlider() {
                 <p className="mt-6 text-base font-bold uppercase tracking-mega text-primary-700">
                   {item.category}
                 </p>
-                <h3 className="mt-3 text-xl font-bold leading-snug text-ink transition group-hover:text-primary-600">
+                <h3 className="mt-3 text-lg font-bold leading-snug text-ink transition group-hover:text-primary-600 sm:text-xl">
                   {item.title}
                 </h3>
               </article>
@@ -134,10 +134,10 @@ export default function PortfolioSlider() {
         {/* Contact strip (nav anchor) */}
         <div id={contact.id} className="pf-reveal mt-48 scroll-mt-32 pb-16 lg:mt-36 lg:pb-24">
           <p className="font-display text-base uppercase tracking-mega text-primary-700 font-semibold">{contact.eyebrow}</p>
-          <h3 className="mt-6 font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl">
+          <h3 className="mt-6 font-display text-3xl font-bold tracking-tight text-ink sm:text-6xl">
             {contact.title}
           </h3>
-          <div className="mt-16 grid gap-12 sm:grid-cols-[1fr_1fr_1.35fr] sm:gap-10">
+          <div className="mt-10 grid gap-10 sm:mt-16 sm:grid-cols-[1fr_1fr_1.35fr] sm:gap-10">
             {contact.items.map((item) => (
               <div key={item.label} className="flex items-center gap-5">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-primary-700 ring-1 ring-ink/15">
