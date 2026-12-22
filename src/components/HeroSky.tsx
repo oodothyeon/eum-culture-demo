@@ -61,7 +61,7 @@ export default function HeroSky() {
       {/* scroll cue */}
       <a
         href="#capabilities"
-        className="hero-anim group absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 text-ink-600 transition hover:text-ink"
+        className="hero-anim group absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 text-ink-600"
       >
         <span className="font-display text-sm uppercase tracking-mega font-semibold">{hero.scrollCue}</span>
         <svg
