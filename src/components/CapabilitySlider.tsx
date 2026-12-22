@@ -6,7 +6,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import { siteContent } from '../data/siteContent'
 
+import { useCarousel } from '../hooks/useCarousel'
+
 import SmartImage from './SmartImage'
+
+import { Dots, EdgeArrow } from './SliderControls'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -20,6 +24,7 @@ gsap.registerPlugin(ScrollTrigger)
 export default function CapabilitySlider() {
   const { capabilities } = siteContent
   const cards = capabilities.cards
+  const carousel = useCarousel(cards.length)
 
   const sectionRef = useRef<HTMLElement>(null)
   const textRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -177,29 +182,65 @@ export default function CapabilitySlider() {
         </div>
       </section>
 
-      {/* ===== Mobile fallback: vertical stack, no pinning ===== */}
+      {/* ===== Mobile: horizontal carousel matching FEATURED PORTFOLIO (no pinning) ===== */}
       <section className="relative py-40 lg:hidden">
         <div className="mx-auto max-w-7xl px-5">
-          <p className="font-display text-base font-semibold uppercase tracking-mega text-primary-700">
-            {capabilities.eyebrow}
-          </p>
-          <h2 className="mt-6 font-display text-4xl font-bold tracking-tight text-ink">{capabilities.title}</h2>
-          <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink-600">{capabilities.subtitle}</p>
-
-          <div className="mt-16 flex flex-col gap-16">
-            {cards.map((card) => (
-              <article key={card.number} className="border-t border-ink/15 pt-10">
-                <div className="aspect-[4/3] overflow-hidden rounded bg-primary-200/50">
-                  <SmartImage src={card.image} alt={card.title} className="h-full w-full object-cover" />
-                </div>
-                <span className="mt-6 block font-display text-6xl font-bold leading-none text-ink">
-                  {card.number}
-                </span>
-                <h3 className="mt-4 text-3xl font-bold tracking-tight text-ink">{card.title}</h3>
-                <p className="mt-4 max-w-prose text-lg leading-relaxed text-ink-600">{card.description}</p>
-              </article>
-            ))}
+          <div className="border-b border-ink/15 pb-12">
+            <p className="font-display text-base font-semibold uppercase tracking-mega text-primary-700">
+              {capabilities.eyebrow}
+            </p>
+            <h2 className="mt-6 font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl">
+              {capabilities.title}
+            </h2>
           </div>
+          <p className="mt-10 max-w-prose text-lg leading-relaxed text-ink-600">{capabilities.subtitle}</p>
+
+          <div ref={carousel.viewportRef} className="group/carousel relative mt-20 overflow-hidden">
+            <div
+              ref={carousel.trackRef}
+              className="flex gap-8 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ transform: `translateX(-${carousel.shift}px)` }}
+            >
+              {cards.map((card, i) => (
+                <article key={card.number} ref={i === 0 ? carousel.firstCardRef : undefined} className="pf-card group">
+                  <div className="aspect-[4/3] overflow-hidden rounded bg-primary-200/50">
+                    <SmartImage
+                      src={card.image}
+                      alt={card.title}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="mt-6 font-display text-base font-bold uppercase tracking-mega text-primary-700">
+                    {card.number}
+                  </p>
+                  <h3 className="mt-3 text-xl font-bold leading-snug text-ink transition group-hover:text-primary-600">
+                    {card.title}
+                  </h3>
+                  <p className="mt-3 text-lg leading-relaxed text-ink-600">{card.description}</p>
+                </article>
+              ))}
+            </div>
+
+            {/* edge hover zones over the image strip (same as portfolio) */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-10">
+              <div className="relative w-full pb-[75%] sm:pb-[37.5%]">
+                <EdgeArrow
+                  dir="left"
+                  onClick={carousel.prev}
+                  disabled={carousel.atStart}
+                  className="pointer-events-auto absolute left-4 top-1/2 -translate-y-1/2"
+                />
+                <EdgeArrow
+                  dir="right"
+                  onClick={carousel.next}
+                  disabled={carousel.atEnd}
+                  className="pointer-events-auto absolute right-4 top-1/2 -translate-y-1/2"
+                />
+              </div>
+            </div>
+          </div>
+
+          <Dots index={carousel.index} maxIndex={carousel.maxIndex} onGoTo={carousel.goTo} />
         </div>
       </section>
     </div>
