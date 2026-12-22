@@ -66,7 +66,7 @@ export default function PortfolioSlider() {
   }, [])
 
   return (
-    <section id={portfolio.id} ref={sectionRef} className="relative scroll-mt-24 py-40 lg:py-56">
+    <section id={portfolio.id} ref={sectionRef} className="relative scroll-mt-24 py-28 lg:py-56">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         {/* Header */}
         <div className="pf-reveal border-b border-ink/15 pb-12">
@@ -81,7 +81,7 @@ export default function PortfolioSlider() {
         </p>
 
         {/* Frameless gallery ??uniform 4:3 photo slots, edge hover arrows, no header controls */}
-        <div ref={carousel.viewportRef} className="pf-reveal group/carousel relative mt-20 overflow-hidden">
+        <div ref={carousel.viewportRef} className="pf-reveal group/carousel relative mt-12 overflow-hidden lg:mt-20">
           <div
             ref={carousel.trackRef}
             className="flex gap-8 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -132,7 +132,7 @@ export default function PortfolioSlider() {
 
         
         {/* Contact strip (nav anchor) */}
-        <div id={contact.id} className="pf-reveal mt-36 scroll-mt-32 pb-24">
+        <div id={contact.id} className="pf-reveal mt-28 scroll-mt-32 pb-20 lg:mt-36">
           <p className="font-display text-base uppercase tracking-mega text-primary-700 font-semibold">{contact.eyebrow}</p>
           <h3 className="mt-6 font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl">
             {contact.title}
