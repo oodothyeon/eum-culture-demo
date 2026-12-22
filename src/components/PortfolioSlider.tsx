@@ -66,7 +66,7 @@ export default function PortfolioSlider() {
   }, [])
 
   return (
-    <section id={portfolio.id} ref={sectionRef} className="relative scroll-mt-24 py-28 lg:py-56">
+    <section id={portfolio.id} ref={sectionRef} className="relative scroll-mt-24 py-24 lg:py-56">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         {/* Header */}
         <div className="pf-reveal border-b border-ink/15 pb-12">
@@ -132,7 +132,7 @@ export default function PortfolioSlider() {
 
         
         {/* Contact strip (nav anchor) */}
-        <div id={contact.id} className="pf-reveal mt-28 scroll-mt-32 pb-20 lg:mt-36">
+        <div id={contact.id} className="pf-reveal mt-48 scroll-mt-32 pb-16 lg:mt-36 lg:pb-24">
           <p className="font-display text-base uppercase tracking-mega text-primary-700 font-semibold">{contact.eyebrow}</p>
           <h3 className="mt-6 font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl">
             {contact.title}
