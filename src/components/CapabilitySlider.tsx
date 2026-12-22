@@ -34,8 +34,9 @@ export default function CapabilitySlider() {
   const tlRef = useRef<gsap.core.Timeline | null>(null)
 
   // must stay identical to the tokens: primary-600 / ink @ 18% (GSAP needs concrete colors to tween)
+  // identical tokens to SliderControls Dots (bg-primary-600 / bg-ink/20, 300ms color transition)
   const DOT_ACTIVE = '#4E8CC4'
-  const DOT_IDLE = 'rgba(38, 31, 31, 0.18)'
+  const DOT_IDLE = 'rgba(38, 31, 31, 0.2)'
 
   // jump the pinned scroll to just past step i's fade-in, so its text is fully visible
   const goToStep = (i: number) => {
@@ -96,7 +97,7 @@ export default function CapabilitySlider() {
         })
         // horizontal dot indicator: only the current step's dot lights up
         dotRefs.current.forEach((d, j) => {
-          if (d) tl.to(d, { backgroundColor: j === i ? DOT_ACTIVE : DOT_IDLE, duration: 0.2, ease: 'power2.out' }, pos)
+          if (d) tl.to(d, { backgroundColor: j === i ? DOT_ACTIVE : DOT_IDLE, duration: 0.3, ease: 'power2.out' }, pos)
         })
       })
     }, sectionRef)
@@ -158,7 +159,7 @@ export default function CapabilitySlider() {
                 >
                   <span
                     ref={(el) => (dotRefs.current[i] = el)}
-                    className="h-2.5 w-2.5 rounded-full transition-transform duration-300 group-hover/dot:scale-125"
+                    className="h-2.5 w-2.5 rounded-full transition-colors duration-300"
                     style={{ backgroundColor: i === 0 ? DOT_ACTIVE : DOT_IDLE, willChange: 'background-color' }}
                   />
                 </button>
