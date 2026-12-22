@@ -23,7 +23,8 @@ export function useCarousel(itemCount: number) {
     if (!viewport || !track || !card) return
     const step = card.offsetWidth + GAP_PX
     const maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth)
-    const maxIndex = step > 0 ? Math.ceil(maxShift / step - 1e-6) : 0
+    // one dot per item: every dot maps to a real slide position (shift clamps at maxShift)
+    const maxIndex = Math.max(0, itemCount - 1)
     setMetrics({ step, maxShift, maxIndex })
     setIndex((i) => Math.min(i, maxIndex))
   }, [])
