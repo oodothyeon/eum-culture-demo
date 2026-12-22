@@ -30,7 +30,6 @@ export const siteContent = {
       { label: 'Story', href: '#story' },
       { label: 'Capabilities', href: '#capabilities' },
       { label: 'Portfolio', href: '#portfolio' },
-      { label: 'Timeline', href: '#timeline' },
       { label: 'Contact', href: '#contact' },
     ],
   },
@@ -128,19 +127,6 @@ export const siteContent = {
         title: '뮤지컬 갈라콘서트 캐스팅',
         image: '/images/portfolio-08.jpg',
       },
-    ],
-  },
-
-  timeline: {
-    id: 'timeline',
-    eyebrow: 'OUR STORY',
-    title: 'TIMELINE',
-    events: [
-      { year: '2015', text: '이음컬쳐 설립' },
-      { year: '2018', text: '첫 대형 페스티벌 기획' },
-      { year: '2021', text: '콘서트/방송 제작 사업 확장' },
-      { year: '2023', text: '순천만 정원박람회 개막식' },
-      { year: '2024', text: '해외 콘서트 투어 진행' },
     ],
   },
 
