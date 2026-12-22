@@ -54,7 +54,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50 hidden lg:block">
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:h-24 lg:px-8">
         <a href="#story" onClick={(e) => goTo(e, '#story')} className="flex items-center">
           <LogoMark />
