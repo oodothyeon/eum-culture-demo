@@ -17,7 +17,7 @@ export default function HeroSky() {
     <section
       id={hero.id}
       ref={rootRef}
-      className="relative flex min-h-dvh scroll-mt-24 flex-col justify-center overflow-hidden pb-32 pt-32"
+      className="relative flex min-h-dvh scroll-mt-24 flex-col justify-center overflow-hidden pb-24 pt-24 lg:pb-32 lg:pt-32"
     >
       {/* soft horizon glow */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-white/40 to-transparent" />
@@ -27,17 +27,17 @@ export default function HeroSky() {
         <img
           src={siteContent.brand.logoImage}
           alt={`${siteContent.brand.nameEn} ${siteContent.brand.nameKo}`}
-          className="hero-anim block h-16 w-auto sm:h-28 lg:h-40"
+          className="hero-anim block h-12 w-auto sm:h-28 lg:h-40"
         />
 
-        <p className="hero-anim mt-10 font-display text-sm font-semibold uppercase tracking-mega text-ink-600">
+        <p className="hero-anim mt-8 font-display text-sm font-semibold uppercase tracking-mega text-ink-600">
           {siteContent.brand.nameEn}
           {'\u2014'}
           {siteContent.brand.nameKo}
         </p>
 
         {/* oversized, tight-tracking display headline */}
-        <h1 className="hero-anim mt-8 text-4xl font-bold tracking-tight text-ink sm:text-7xl lg:text-7xl">
+        <h1 className="hero-anim mt-8 text-3xl font-bold tracking-tight text-ink sm:text-7xl lg:text-7xl">
           {hero.headline.split(', ').map((line, i) => (
             <span key={i} className="block">
               {line}
@@ -46,13 +46,13 @@ export default function HeroSky() {
           ))}
         </h1>
 
-        <p className="hero-anim mt-8 font-display text-sm font-semibold uppercase tracking-mega text-ink-600 sm:text-base">
+        <p className="hero-anim mt-6 font-display text-sm font-semibold uppercase tracking-mega text-ink-600 sm:text-base">
           {hero.subheadline}
         </p>
 
         {/* full-width 1px hairline + spaced uppercase metadata */}
-        <div className="hero-anim mt-16 border-t border-ink/15 pt-5">
-          <p className="text-sm font-semibold uppercase tracking-mega text-ink-600">
+        <div className="hero-anim mt-10 border-t border-ink/15 pt-5">
+          <p className="text-xs font-semibold uppercase tracking-mega text-ink-600 sm:text-sm">
             {hero.categoryTags.join('\u2002/\u2002')}
           </p>
         </div>
