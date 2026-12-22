@@ -210,11 +210,11 @@ export default function CapabilitySlider() {
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
-                  <span className="mt-6 block font-display text-6xl font-bold leading-none text-ink">
+                  <p className="mt-6 font-display text-base font-bold uppercase tracking-mega text-ink">
                     {card.number}
-                  </span>
-                  <h3 className="mt-4 text-3xl font-bold tracking-tight text-ink">{card.title}</h3>
-                  <p className="mt-4 max-w-prose text-lg leading-relaxed text-ink-600">{card.description}</p>
+                  </p>
+                  <h3 className="mt-3 text-xl font-bold leading-snug text-ink">{card.title}</h3>
+                  <p className="mt-3 text-lg leading-relaxed text-ink-600">{card.description}</p>
                 </article>
               ))}
             </div>
