@@ -45,7 +45,7 @@ function ContactIcon({ name }: { name: string }) {
 }
 
 export default function PortfolioSlider() {
-  const { portfolio, timeline, contact } = siteContent
+  const { portfolio, contact } = siteContent
   const items = portfolio.items
 
   const sectionRef = useRef<HTMLElement>(null)
@@ -130,27 +130,8 @@ export default function PortfolioSlider() {
           <Dots index={carousel.index} maxIndex={carousel.maxIndex} onGoTo={carousel.goTo} />
         </div>
 
-        {/* Timeline strip (nav anchor) ??hairline rail */}
-        <div id={timeline.id} className="pf-reveal mt-36 scroll-mt-32 pt-12">
-          <p className="font-display text-base uppercase tracking-mega text-primary-700 font-semibold">{timeline.eyebrow}</p>
-          <h3 className="mt-6 font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl">
-            {timeline.title}
-          </h3>
-          <div className="relative mt-16">
-            <div className="absolute inset-x-0 top-1.5 h-px bg-ink/15" />
-            <div className="flex gap-16 overflow-x-auto pb-4">
-              {timeline.events.map((event) => (
-                <div key={event.year} className="relative min-w-[180px] pt-8">
-                  <span className="absolute left-0 top-0 h-3 w-3 rounded-full border-2 border-primary-100 bg-primary-600" />
-                  <p className="font-display text-lg font-semibold text-primary-700">{event.year}</p>
-                  <p className="mt-3 text-lg font-semibold text-ink">{event.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Contact strip (nav anchor) ??same visual weight as the timeline above */}
+        
+        {/* Contact strip (nav anchor) */}
         <div id={contact.id} className="pf-reveal mt-36 scroll-mt-32 pb-24">
           <p className="font-display text-base uppercase tracking-mega text-primary-700 font-semibold">{contact.eyebrow}</p>
           <h3 className="mt-6 font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl">
