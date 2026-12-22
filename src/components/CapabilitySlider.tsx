@@ -183,7 +183,7 @@ export default function CapabilitySlider() {
       </section>
 
       {/* ===== Mobile: horizontal carousel matching FEATURED PORTFOLIO (no pinning) ===== */}
-      <section className="relative py-28 lg:hidden">
+      <section className="relative py-24 lg:hidden">
         <div className="mx-auto max-w-7xl px-5">
           <div className="border-b border-ink/15 pb-12">
             <p className="font-display text-base font-semibold uppercase tracking-mega text-primary-700">
