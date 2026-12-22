@@ -17,7 +17,7 @@ export default function App() {
       <SkyBackdrop />
       <Navbar />
       {/* fixed veil behind the transparent header: masks scrolled content */}
-      <div className="header-veil pointer-events-none fixed inset-x-0 top-0 z-40 h-40" />
+      <div className="header-veil pointer-events-none fixed inset-x-0 top-0 z-40 hidden h-40 lg:block" />
       <main>
         <HeroSky />
         <CapabilitySlider />
