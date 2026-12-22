@@ -14,7 +14,7 @@ function WhaleArt() {
         src={siteContent.footer.whaleImage}
         alt="whale"
         onError={() => setFailed(true)}
-        className="h-[66px] w-[133px] -scale-x-100 object-contain lg:h-[95px] lg:w-[190px]"
+        className="h-[76px] w-[152px] -scale-x-100 object-contain lg:h-[95px] lg:w-[190px]"
         draggable={false}
       />
     )
@@ -25,7 +25,7 @@ function WhaleArt() {
 /** White line-art whale (SVG), facing right. */
 function WhaleSvg() {
   return (
-    <svg viewBox="0 0 200 100" fill="none" aria-hidden="true" className="h-[66px] w-[133px] lg:h-[95px] lg:w-[190px]">
+    <svg viewBox="0 0 200 100" fill="none" aria-hidden="true" className="h-[76px] w-[152px] lg:h-[95px] lg:w-[190px]">
       {/* body */}
       <path
         d="M14 58 C 22 36, 52 22, 88 22 C 128 22, 162 38, 178 54 C 164 70, 128 80, 88 80 C 54 80, 26 72, 14 58 Z"
@@ -66,9 +66,9 @@ const MIN_CURSOR_SPEED = 0.225 // px per ms; below this, ignore as jitter
 // touch screens get a more generous (smaller) turn threshold: taps/swipes are
 // choppier than a mouse circle, so a full 315deg is hard to accumulate there
 const turnRequired = () =>
-  Math.PI * (window.matchMedia('(pointer: coarse)').matches ? 1.25 : 1.75)
+  Math.PI * (window.matchMedia('(pointer: coarse)').matches ? 215 / 180 : 1.75)
 // whale + bubble effect scale on touch screens
-const effectScale = () => (window.matchMedia('(pointer: coarse)').matches ? 0.7 : 1)
+const effectScale = () => (window.matchMedia('(pointer: coarse)').matches ? 0.8 : 1)
 
 export default function UnderwaterFooter() {
   const { footer } = siteContent
@@ -297,12 +297,12 @@ export default function UnderwaterFooter() {
       >
         {/* delicate double sine-wave waterline */}
         <div className="wave-track-slow absolute -top-6 left-0 flex w-[200%] opacity-70">
-          <WaveTile className="h-10 w-1/2 text-water-foam" />
-          <WaveTile className="h-10 w-1/2 text-water-foam" />
+          <WaveTile className="h-9 w-1/2 text-water-foam" />
+          <WaveTile className="h-9 w-1/2 text-water-foam" />
         </div>
         <div className="wave-track absolute -top-4 left-0 flex w-[200%]">
-          <WaveTile className="h-9 w-1/2 text-white" />
-          <WaveTile className="h-9 w-1/2 text-white" />
+          <WaveTile className="h-8 w-1/2 text-white" />
+          <WaveTile className="h-8 w-1/2 text-white" />
         </div>
       </div>
 
