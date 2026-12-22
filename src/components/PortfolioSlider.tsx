@@ -99,7 +99,7 @@ export default function PortfolioSlider() {
                 <p className="mt-6 text-base font-bold uppercase tracking-mega text-primary-700">
                   {item.category}
                 </p>
-                <h3 className="mt-3 text-lg font-bold leading-snug text-ink transition group-hover:text-primary-600 sm:text-xl">
+                <h3 className="mt-3 text-lg font-bold leading-snug text-ink sm:text-xl">
                   {item.title}
                 </h3>
               </article>
@@ -147,16 +147,7 @@ export default function PortfolioSlider() {
                   <p className="font-display text-base font-semibold uppercase tracking-mega text-primary-700">
                     {item.label}
                   </p>
-                  {'href' in item && item.href ? (
-                    <a
-                      href={item.href}
-                      className="mt-2 block text-lg font-semibold text-ink transition hover:text-primary-600"
-                    >
-                      {item.value}
-                    </a>
-                  ) : (
-                    <p className="mt-2 text-lg font-semibold leading-snug text-ink">{item.value}</p>
-                  )}
+                  <p className="mt-2 text-lg font-semibold leading-snug text-ink">{item.value}</p>
                 </div>
               </div>
             ))}
