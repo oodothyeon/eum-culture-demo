@@ -189,11 +189,11 @@ export default function CapabilitySlider() {
             <p className="font-display text-base font-semibold uppercase tracking-mega text-primary-700">
               {capabilities.eyebrow}
             </p>
-            <h2 className="mt-6 font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl">
+            <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-ink sm:text-6xl">
               {capabilities.title}
             </h2>
           </div>
-          <p className="mt-10 max-w-prose text-lg leading-relaxed text-ink-600">{capabilities.subtitle}</p>
+          <p className="mt-8 max-w-prose text-base leading-relaxed text-ink-600 sm:text-lg">{capabilities.subtitle}</p>
 
           <div ref={carousel.viewportRef} className="group/carousel relative mt-12 overflow-hidden lg:mt-20">
             <div
@@ -213,8 +213,8 @@ export default function CapabilitySlider() {
                   <p className="mt-6 font-display text-base font-bold uppercase tracking-mega text-ink">
                     {card.number}
                   </p>
-                  <h3 className="mt-3 text-xl font-bold leading-snug text-ink">{card.title}</h3>
-                  <p className="mt-3 text-lg leading-relaxed text-ink-600">{card.description}</p>
+                  <h3 className="mt-3 text-lg font-bold leading-snug text-ink sm:text-xl">{card.title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-ink-600 sm:text-lg">{card.description}</p>
                 </article>
               ))}
             </div>
