@@ -14,7 +14,7 @@ function WhaleArt() {
         src={siteContent.footer.whaleImage}
         alt="whale"
         onError={() => setFailed(true)}
-        className="h-[95px] w-[190px] -scale-x-100 object-contain"
+        className="h-[66px] w-[133px] -scale-x-100 object-contain lg:h-[95px] lg:w-[190px]"
         draggable={false}
       />
     )
@@ -25,7 +25,7 @@ function WhaleArt() {
 /** White line-art whale (SVG), facing right. */
 function WhaleSvg() {
   return (
-    <svg width="190" height="95" viewBox="0 0 200 100" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 200 100" fill="none" aria-hidden="true" className="h-[66px] w-[133px] lg:h-[95px] lg:w-[190px]">
       {/* body */}
       <path
         d="M14 58 C 22 36, 52 22, 88 22 C 128 22, 162 38, 178 54 C 164 70, 128 80, 88 80 C 54 80, 26 72, 14 58 Z"
@@ -61,9 +61,14 @@ function WaveTile({ className }: { className?: string }) {
 // Gesture-based swirl detection: accumulate the turning of the cursor's
 // velocity vector. A circular motion turns the velocity vector by a full
 // 2*pi regardless of circle size; straight sweeps barely turn it at all.
-const TURN_REQUIRED = Math.PI * 1.75 // ~315deg of velocity-vector turning (midpoint tuning)
 const TURN_WINDOW_MS = 1750
 const MIN_CURSOR_SPEED = 0.225 // px per ms; below this, ignore as jitter
+// touch screens get a more generous (smaller) turn threshold: taps/swipes are
+// choppier than a mouse circle, so a full 315deg is hard to accumulate there
+const turnRequired = () =>
+  Math.PI * (window.matchMedia('(pointer: coarse)').matches ? 1.25 : 1.75)
+// whale + bubble effect scale on touch screens
+const effectScale = () => (window.matchMedia('(pointer: coarse)').matches ? 0.7 : 1)
 
 export default function UnderwaterFooter() {
   const { footer } = siteContent
@@ -113,19 +118,20 @@ export default function UnderwaterFooter() {
 
 
     const spawnBubbles = () => {
+      const k = effectScale() // smaller whale + bubbles on touch screens
       for (let i = 0; i < 14; i++) {
         const b = document.createElement('span')
-        const size = 4 + Math.random() * 9
+        const size = (4 + Math.random() * 9) * k
         b.style.cssText = `position:absolute;left:0;top:0;width:${size}px;height:${size}px;border-radius:9999px;background:rgba(255,255,255,0.85);pointer-events:none;`
         bubbles.appendChild(b)
-        const bx = S.x + (Math.random() - 0.5) * 70
+        const bx = S.x + (Math.random() - 0.5) * 70 * k
         const by = 16 // spawn at the waterline, not at the whale's depth
         gsap.fromTo(
           b,
           { x: bx, y: by, scale: 0.4, opacity: 0.95 },
           {
-            x: bx + (Math.random() - 0.5) * 60,
-            y: by - 120 - Math.random() * 130,
+            x: bx + (Math.random() - 0.5) * 60 * k,
+            y: by - (120 + Math.random() * 130) * k,
             scale: 1 + Math.random() * 0.8,
             opacity: 0,
             duration: 0.9 + Math.random() * 0.9,
@@ -163,10 +169,10 @@ export default function UnderwaterFooter() {
         .to(S, { leap: 0, duration: 1.0, ease: 'power1.inOut' }, 1.6) // gentle drop back into the water
     }
 
-    const onMove = (e: MouseEvent) => {
+    const onMove = (clientX: number, clientY: number) => {
       const r = footer.getBoundingClientRect()
-      const x = e.clientX - r.left
-      const y = e.clientY - r.top
+      const x = clientX - r.left
+      const y = clientY - r.top
       // cursor may roam freely in and out of the water (well above the waterline)
       if (x < -80 || x > r.width + 80 || y < -400 || y > r.height + 80) return
 
@@ -197,7 +203,7 @@ export default function UnderwaterFooter() {
             }
             turnAcc += d
             // fire once per gesture; cooldown prevents an immediate second flip
-            if (Math.abs(turnAcc) >= TURN_REQUIRED && now - lastFlipEnd > 1000) {
+            if (Math.abs(turnAcc) >= turnRequired() && now - lastFlipEnd > 1000) {
               triggerFlip(Math.sign(turnAcc))
               turnAcc = 0
             }
@@ -210,7 +216,16 @@ export default function UnderwaterFooter() {
       lastT = now
     }
 
-    window.addEventListener('mousemove', onMove, { passive: true })
+    // touch: feed the same tracker with the first touch point so swirl
+    // gestures work on mobile too (choppy taps count thanks to the
+    // more generous turn threshold on coarse pointers)
+    const onTouch = (e: TouchEvent) => {
+      const t = e.touches[0]
+      if (t) onMove(t.clientX, t.clientY)
+    }
+    const onMouse = (e: MouseEvent) => onMove(e.clientX, e.clientY)
+    window.addEventListener('mousemove', onMouse, { passive: true })
+    window.addEventListener('touchmove', onTouch, { passive: true })
 
     // ---- render loop: damped spring (stiffness + damping) for fluid glide ----
     // high stiffness + damping: tracks the cursor tip closely with little phase lag,
@@ -266,7 +281,8 @@ export default function UnderwaterFooter() {
 
     return () => {
       window.removeEventListener('resize', initPos)
-      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('mousemove', onMouse)
+      window.removeEventListener('touchmove', onTouch)
       gsap.ticker.remove(tick)
     }
   }, [])
